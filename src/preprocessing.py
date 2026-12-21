@@ -288,7 +288,7 @@ def suggest_ordinal_columns(df, target_column):
         if (
                 pd.api.types.is_object_dtype(X[col])
                 or pd.api.types.is_string_dtype(X[col])
-                or pd.api.types.is_categorical_dtype(X[col])
+                or isinstance(X[col].dtype, pd.CategoricalDtype)
                 or pd.api.types.is_bool_dtype(X[col])
         )
     ]
@@ -533,7 +533,7 @@ def target_should_be_encoded(y):
     return (
             pd.api.types.is_object_dtype(y)
             or pd.api.types.is_string_dtype(y)
-            or pd.api.types.is_categorical_dtype(y)
+            or isinstance(y.dtype, pd.CategoricalDtype)
             or pd.api.types.is_bool_dtype(y)
     )
 
@@ -701,7 +701,7 @@ def preprocess_data(
         if (
                 pd.api.types.is_object_dtype(X[col])
                 or pd.api.types.is_string_dtype(X[col])
-                or pd.api.types.is_categorical_dtype(X[col])
+                or isinstance(X[col].dtype, pd.CategoricalDtype)
                 or pd.api.types.is_bool_dtype(X[col])
         )
     ]
@@ -725,7 +725,7 @@ def preprocess_data(
         if (
                 pd.api.types.is_object_dtype(X[col])
                 or pd.api.types.is_string_dtype(X[col])
-                or pd.api.types.is_categorical_dtype(X[col])
+                or isinstance(X[col].dtype, pd.CategoricalDtype)
                 or pd.api.types.is_bool_dtype(X[col])
         )
     ]
@@ -736,6 +736,9 @@ def preprocess_data(
 
     for col in numerical_cols:
         if X[col].isnull().sum() > 0:
+            # A nullable integer column cannot store a fractional median.
+            if pd.api.types.is_integer_dtype(X[col].dtype):
+                X[col] = X[col].astype(float)
             X[col] = X[col].fillna(X[col].median())
             report["filled_missing_numerical"].append(col)
 
@@ -770,7 +773,7 @@ def preprocess_data(
         if (
                 pd.api.types.is_object_dtype(X[col])
                 or pd.api.types.is_string_dtype(X[col])
-                or pd.api.types.is_categorical_dtype(X[col])
+                or isinstance(X[col].dtype, pd.CategoricalDtype)
                 or pd.api.types.is_bool_dtype(X[col])
         )
     ]
@@ -819,7 +822,7 @@ def preprocess_data(
         if (
                 pd.api.types.is_object_dtype(X[col])
                 or pd.api.types.is_string_dtype(X[col])
-                or pd.api.types.is_categorical_dtype(X[col])
+                or isinstance(X[col].dtype, pd.CategoricalDtype)
                 or pd.api.types.is_bool_dtype(X[col])
         )
     ]
