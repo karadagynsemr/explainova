@@ -106,19 +106,45 @@ Explainova also includes PDP/ICE analysis to show how model predictions change w
 
 > Note: Explainability outputs describe model behavior, not real-world causality.
 
-Developers :
-Şeyda Nur Sert
-Yunus Emre Karadağ
-
 ## Installation
 
-Clone the repository:
+The development container uses Python 3.11. From a terminal on macOS or Linux, run
 
 ```bash
-git clone https://github.com/your-username/explainova.git
+git clone https://github.com/karadagynsemr/explainova.git
 cd explainova
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
+On Windows, use `py -3.11 -m venv .venv` and activate with
+`.\.venv\Scripts\Activate.ps1` in PowerShell. Open the local URL printed by Streamlit.
+
+## When does zero mean missing?
+
+A retry count of zero can mean that a request succeeded on its first attempt.
+A duration of zero might mean that a timer failed. If your data dictionary
+confirms this convention, select only the duration column in **Zero value check**.
+Explainova keeps the retry count and replaces the missing duration with the
+median of the observed durations. For 10, 20, 21, and 30, that median is 20.5.
+
+## Tests and contributions
+
+Run `python -m unittest discover -s tests -v` from the repository root.
+The [contribution guide](CONTRIBUTING.md) explains how to reproduce a problem,
+test a fix and submit a pull request.
+
+## Developers
+
+Şeyda Nur Sert and Yunus Emre Karadağ
+
+## License
+
+Copyright 2026 Şeyda Nur Sert and Yunus Emre Karadağ.
+
+Explainova's original source code is licensed under the
+[Apache License, Version 2.0](LICENSE). The datasets in `data/raw/` are excluded
+from this grant. Check the original source and terms for each dataset before
+reusing or redistributing it. Third-party dependencies retain their own licenses.
